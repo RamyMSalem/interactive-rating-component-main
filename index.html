@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abel&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nanum+Gothic+Coding:wght@400;700&family=Outfit:wght@100..900&family=Overpass:ital,wght@0,100..900;1,100..900&family=Sofia+Sans+Extra+Condensed:ital,wght@0,1..1000;1,1..1000&family=Young+Serif&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | Interactive rating component</title>
+
+</head>
+<body>
+
+  <div class="container">
+    <div class="content rating" id="rating">
+      <img src="images/icon-star.svg" alt="star">
+      <h1>How did we do?</h1>
+      <p>
+        Please let us know how we did with your support request. All feedback is appreciated 
+        to help us improve our offering!
+      </p>
+      <ul class="nums">
+        <li class="one">1</li>
+        <li class="two">2</li>
+        <li class="three">3</li>
+        <li class="four active">4</li>
+        <li class="five">5</li>
+      </ul>
+      <input type="submit" value="SUBMIT" onclick="changeScreen()"></input>
+    </div>
+    <div class="content thank" id="thank" style="display: none;">
+      <img src="images/illustration-thank-you.svg" alt="image">
+      <p class="dark">
+        You selected <span class="rat" id="rat">4</span> out of 5
+      </p>
+      <h1>Thank you!</h1>
+      <p>
+        We appreciate you taking the time to give a rating. If you ever need more support, 
+        don’t hesitate to get in touch!
+      </p>
+    </div>
+  </div>
+
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="https://github.com/RamyMSalem" target="_blank">Ramy Salem</a>.
+  </div>
+  <script>
+    let rat = document.getElementById("rat");
+    function changeScreen () {
+    document.getElementById("rating").style.display = "none";
+    document.getElementById("thank").style.display = "block";
+    }
+    
+  
+    let lis = document.querySelectorAll("ul li");
+    lis.forEach(li => {
+      li.addEventListener("click", (e) => {
+        lis.forEach(li => {
+          li.classList.remove("active");
+        });
+        e.currentTarget.classList.add("active");
+        rat.innerHTML = e.currentTarget.innerHTML;
+      });
+    });
+  </script>
+</body>
+</html>
